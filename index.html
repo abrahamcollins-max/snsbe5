@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Speare and Star</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=New+Rocker&family=Lato:wght@300;400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['New Rocker', 'cursive'],
+              sans: ['Lato', 'sans-serif'],
+              script: ['Pinyon Script', 'cursive'],
+            },
+            colors: {
+              magical: {
+                950: 'var(--color-magical-950)',
+                900: 'var(--color-magical-900)',
+                800: 'var(--color-magical-800)',
+                700: 'var(--color-magical-700)',
+                gold: 'var(--color-magical-gold)',
+                silver: 'var(--color-magical-silver)',
+                lavender: 'var(--color-magical-lavender)',
+                rose: 'var(--color-magical-rose)',
+              },
+              parchment: {
+                light: '#f4e4bc',
+                DEFAULT: '#e6d2a0',
+                dark: '#ccb07e',
+              },
+              wood: {
+                 light: '#8b5a2b',
+                 DEFAULT: '#5d4037',
+                 dark: '#3e2723',
+              }
+            },
+            animation: {
+              'twinkle': 'twinkle 4s ease-in-out infinite',
+              'float': 'float 6s ease-in-out infinite',
+              'nebula': 'nebula 20s ease-in-out infinite alternate',
+              'unroll': 'unroll 0.8s ease-out forwards',
+              'spin-slow': 'spin 60s linear infinite',
+              'spin-reverse-slow': 'spin-reverse 40s linear infinite',
+              'shimmer-border': 'shimmerBorder 4s ease-in-out infinite',
+              'gilded-flow': 'gildedFlow 8s ease-in-out infinite',
+              'draw': 'draw 2s cubic-bezier(0.4, 0, 0.2, 1) forwards',
+              'ink-reveal': 'inkReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'ink-dry': 'inkDry 2s ease-out forwards',
+            },
+            keyframes: {
+              twinkle: {
+                '0%, 100%': { opacity: 0.3, transform: 'scale(1)' },
+                '50%': { opacity: 1, transform: 'scale(1.2)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              nebula: {
+                '0%': { opacity: 0.3, filter: 'hue-rotate(0deg)' },
+                '100%': { opacity: 0.6, filter: 'hue-rotate(30deg)' },
+              },
+              unroll: {
+                '0%': { height: '0', opacity: 0 },
+                '100%': { height: 'auto', opacity: 1 },
+              },
+              'spin-reverse': {
+                '0%': { transform: 'rotate(0deg)' },
+                '100%': { transform: 'rotate(-360deg)' },
+              },
+              shimmerBorder: {
+                '0%, 100%': { borderColor: 'rgba(212, 175, 55, 0.1)', boxShadow: '0 0 0 rgba(212, 175, 55, 0)' },
+                '50%': { borderColor: 'rgba(212, 175, 55, 0.4)', boxShadow: '0 0 15px rgba(212, 175, 55, 0.1)' },
+              },
+              gildedFlow: {
+                '0%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+                '100%': { backgroundPosition: '0% 50%' },
+              },
+              draw: {
+                'from': { strokeDashoffset: '100' },
+                'to': { strokeDashoffset: '0' },
+              },
+              inkReveal: {
+                '0%': { clipPath: 'circle(0% at 50% 50%)', opacity: '0' },
+                '100%': { clipPath: 'circle(150% at 50% 50%)', opacity: '1' },
+              },
+              inkDry: {
+                '0%': { 
+                   color: 'transparent',
+                   textShadow: '0 0 10px var(--color-magical-gold)',
+                   filter: 'drop-shadow(0 0 2px rgba(0,0,0,0.8))'
+                },
+                '100%': { 
+                   color: 'currentColor',
+                   textShadow: 'none',
+                   filter: 'none'
+                }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        /* Default (Golden/Warm) */
+        --color-magical-950: #050314;
+        --color-magical-900: #0f0c29;
+        --color-magical-800: #302b63;
+        --color-magical-700: #24243e;
+        /* Refined Gold: Antique/Metallic (D4AF37) instead of pure Yellow (FFD700) */
+        --color-magical-gold: #d4af37;
+        --color-magical-silver: #c0c0c0;
+        --color-magical-lavender: #e6e6fa;
+        --color-magical-rose: #ffe4e1;
+      }
+
+      .moonlight {
+        /* Moonlight Mode (Cool/Silver/Blue) */
+        --color-magical-950: #02040f; 
+        --color-magical-900: #0a1128;
+        --color-magical-800: #1c2541;
+        --color-magical-700: #3a506b;
+        --color-magical-gold: #b0c4de; 
+        --color-magical-silver: #a0d8ef; 
+        --color-magical-lavender: #f0f8ff; 
+        --color-magical-rose: #e6e6fa; 
+      }
+
+      body {
+        background-color: var(--color-magical-950);
+        color: var(--color-magical-lavender);
+        cursor: none; 
+        transition: background-color 1s ease, color 1s ease;
+        margin: 0;
+        padding: 0;
+      }
+      
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--color-magical-900);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--color-magical-800);
+        border-radius: 5px;
+        border: 1px solid var(--color-magical-gold);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-magical-gold);
+      }
+
+      .perspective-1000 { perspective: 2000px; }
+      .perspective-2000 { perspective: 2000px; }
+      .preserve-3d { transform-style: preserve-3d; }
+      .backface-hidden { backface-visibility: hidden; }
+      .rotate-y-180 { transform: rotateY(-180deg); }
+      .book-shadow { box-shadow: 20px 20px 50px rgba(0,0,0,0.5), inset 0 0 50px rgba(0,0,0,0.8); }
+      .text-shadow-glow { text-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+
+      /* 
+         "Gilded Starlight" Text Effect
+         - Replaces standard shimmer with a subtle, breathing metallic flow.
+         - Evokes: Old Gold Leaf (Shakespeare), Magical Glow (Poppins), Dark Edges (Burton).
+      */
+      .text-shimmer {
+        background: linear-gradient(
+          110deg,
+          #9e7e38 0%,       /* Aged Bronze */
+          #d4af37 25%,      /* Antique Gold */
+          #fff5d6 45%,      /* Starlight Pale Gold */
+          #d4af37 55%,      /* Antique Gold */
+          #8a6e2f 80%,      /* Deep Shadow Gold */
+          #9e7e38 100%      /* Loop */
+        );
+        background-size: 250% auto;
+        color: var(--color-magical-gold);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        
+        /* 
+           Burtonesque Outline: Strong dark drop shadow to separate from background.
+           Magical Glow: Subtle gold outer glow.
+        */
+        filter: drop-shadow(1px 2px 0px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(212, 175, 55, 0.2));
+        
+        /* Smooth, slow breathing animation */
+        animation: gildedFlow 8s ease-in-out infinite;
+      }
+
+      /* Enhanced Crystal Glass Effect */
+      .glass-crystal {
+        /* Base transparency */
+        background: rgba(15, 12, 41, 0.5); 
+        
+        /* Subtle Gradient Sheen */
+        background-image: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.05) 0%,
+          rgba(255, 255, 255, 0.01) 50%,
+          transparent 100%
+        );
+
+        /* Distortion & Clarity */
+        backdrop-filter: blur(12px) contrast(110%);
+        -webkit-backdrop-filter: blur(12px) contrast(110%);
+
+        /* Beveled Border (Light Top/Left, Dark Bottom/Right) for dimensionality */
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        border-top: 1px solid rgba(212, 175, 55, 0.4);
+        border-left: 1px solid rgba(212, 175, 55, 0.2);
+        
+        /* Depth Shadows */
+        box-shadow: 
+          0 8px 32px 0 rgba(0, 0, 0, 0.4), /* Drop shadow */
+          inset 0 0 20px rgba(255, 255, 255, 0.02); /* Inner volume */
+
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .glass-crystal:hover {
+        background-color: rgba(15, 12, 41, 0.65);
+        border-color: rgba(212, 175, 55, 0.5);
+        /* Dynamic Glow and deeper bevel on hover */
+        box-shadow: 
+           0 15px 45px rgba(0, 0, 0, 0.5),
+           inset 0 0 30px rgba(212, 175, 55, 0.1),
+           0 0 20px rgba(212, 175, 55, 0.15); /* Outer Glow */
+      }
+      
+      .moonlight .glass-crystal {
+         background-color: rgba(10, 17, 40, 0.5);
+         border-color: rgba(176, 196, 222, 0.2);
+         border-top-color: rgba(176, 196, 222, 0.5);
+         box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(176, 196, 222, 0.05);
+      }
+
+      .reveal-ink {
+        animation: inkReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      
+      .letterpress {
+         /* Removed SVG filter for performance, relying on text-shadow now */
+      }
+      
+      .animate-ink-dry {
+          animation: inkDry 2.5s ease-out forwards;
+      }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.32.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@^2.89.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "vite": "https://esm.sh/vite@^7.3.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <!-- SVG Filters & Definitions -->
+    <svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
+      <defs>
+        <filter id="paper-texture">
+          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise" />
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.4 0" in="noise" result="coloredNoise" />
+          <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="composite" />
+          <feBlend mode="multiply" in="composite" in2="SourceGraphic" />
+        </filter>
+
+        <clipPath id="frame-cameo" clipPathUnits="objectBoundingBox">
+           <path d="M0.5,0 C0.8,0 1,0.2 1,0.5 C1,0.8 0.8,1 0.5,1 C0.2,1 0,0.8 0,0.5 C0,0.2 0.2,0 0.5,0 Z" />
+        </clipPath>
+
+        <clipPath id="frame-arch" clipPathUnits="objectBoundingBox">
+           <path d="M0,0.5 C0,0 0.2,0 0.5,0 C0.8,0 1,0 1,0.5 L1,1 L0,1 Z" />
+        </clipPath>
+        
+        <mask id="torn-edge">
+           <rect x="0" y="0" width="100%" height="100%" fill="white" />
+           <path d="M0,100 L5,90 L10,100 L15,92 L20,100 L25,95 L30,100 L35,88 L40,100 L45,95 L50,100 L55,92 L60,100 L65,88 L70,100 L75,95 L80,100 L85,90 L90,100 L95,92 L100,100 V0 H0 Z" fill="black" />
+        </mask>
+      </defs>
+    </svg>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
